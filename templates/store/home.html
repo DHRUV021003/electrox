@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Hero Banner -->
+<div class="hero-banner">
+    <div class="container">
+        <h1>India's First Large Format Specialist Retail Store</h1>
+        <p class="lead">Discover the latest in electronics and home appliances</p>
+        <a href="{% url 'store:product_list' %}" class="btn btn-light btn-lg mt-3">Shop Now</a>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Categories Section -->
+    <h2 class="mb-4 fw-bold">Shop by Category</h2>
+    <div class="row mb-5">
+        {% for category in categories %}
+        <div class="col-md-2 col-6 mb-4">
+            <a href="{% url 'store:product_list_by_category' category.slug %}" class="category-card">
+                <i class="bi bi-{% if 'television' in category.slug %}tv{% elif 'laptop' in category.slug %}laptop{% elif 'smartphone' in category.slug %}phone{% elif 'headphone' in category.slug %}headphones{% elif 'camera' in category.slug %}camera{% else %}house{% endif %}"></i>
+                <h6 class="mt-2">{{ category.name }}</h6>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Featured Products -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold mb-0">Featured Products</h2>
+        <a href="{% url 'store:product_list' %}" class="btn btn-outline-croma">View All</a>
+    </div>
+    
+    <div class="row">
+        {% for product in products %}
+        <div class="col-lg-3 col-md-4 col-6 mb-4">
+            <div class="product-card">
+                <a href="{% url 'store:product_detail' product.slug %}" style="text-decoration: none;">
+                    {% if product.get_image_url %}
+                    <img src="{{ product.get_image_url }}" alt="{{ product.name }}">
+                    {% else %}
+                    <div class="product-placeholder" data-category="{{ product.category.slug }}">
+                        <i class="bi bi-{% if 'television' in product.category.slug %}tv{% elif 'laptop' in product.category.slug %}laptop{% elif 'smartphone' in product.category.slug %}phone{% elif 'headphone' in product.category.slug %}headphones{% elif 'camera' in product.category.slug %}camera{% else %}house{% endif %}"></i>
+                    </div>
+                    {% endif %}
+                    <div class="product-title">{{ product.name }}</div>
+                    <div class="product-price">₹{{ product.price|floatformat:0 }}</div>
+                </a>
+                <a href="{% url 'store:product_detail' product.slug %}" class="btn btn-croma">View Details</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Promotional Banners -->
+    <div class="row my-5">
+        <div class="col-md-6 mb-3">
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 40px; border-radius: 8px; color: white;">
+                <h3>Big Savings on Laptops</h3>
+                <p>Up to 30% off on selected models</p>
+                <a href="{% url 'store:product_list_by_category' 'laptops' %}" class="btn btn-light">Shop Now</a>
+            </div>
+        </div>
+        <div class="col-md-6 mb-3">
+            <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); padding: 40px; border-radius: 8px; color: white;">
+                <h3>Latest Smartphones</h3>
+                <p>Get the newest models with exclusive offers</p>
+                <a href="{% url 'store:product_list_by_category' 'smartphones' %}" class="btn btn-light">Explore</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .product-placeholder {
+        width: 100%;
+        height: 200px;
+        background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 15px;
+        border-radius: 8px;
+    }
+    .product-placeholder i {
+        font-size: 64px;
+        color: var(--croma-green);
+        opacity: 0.5;
+    }
+</style>
+{% endblock %}

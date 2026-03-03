@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Croma - India's First Large Format Specialist Retail Store{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --croma-green: #12a64c;
+            --croma-dark: #1a1a1a;
+            --croma-gray: #f5f5f5;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fff;
+        }
+        /* Top Header */
+        .top-header {
+            background-color: var(--croma-dark);
+            color: white;
+            padding: 8px 0;
+            font-size: 13px;
+        }
+        .top-header a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+        }
+        .top-header a:hover {
+            color: var(--croma-green);
+        }
+        /* Main Navbar */
+        .main-navbar {
+            background-color: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 15px 0;
+        }
+        .navbar-brand {
+            font-size: 32px;
+            font-weight: bold;
+            color: var(--croma-green) !important;
+            letter-spacing: -1px;
+        }
+        .search-bar {
+            flex: 1;
+            max-width: 600px;
+            margin: 0 30px;
+        }
+        .search-bar input {
+            border: 2px solid #e0e0e0;
+            border-radius: 4px;
+            padding: 10px 15px;
+        }
+        .search-bar input:focus {
+            border-color: var(--croma-green);
+            box-shadow: none;
+        }
+        .nav-icons a {
+            color: var(--croma-dark);
+            margin: 0 15px;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .nav-icons a:hover {
+            color: var(--croma-green);
+        }
+        .cart-badge {
+            background-color: var(--croma-green);
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 11px;
+            margin-left: 3px;
+        }
+        /* Category Menu */
+        .category-menu {
+            background-color: var(--croma-gray);
+            padding: 12px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .category-menu a {
+            color: var(--croma-dark);
+            text-decoration: none;
+            padding: 8px 20px;
+            font-size: 14px;
+            font-weight: 500;
+            display: inline-block;
+        }
+        .category-menu a:hover {
+            color: var(--croma-green);
+            background-color: white;
+            border-radius: 4px;
+        }
+        /* Product Cards */
+        .product-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 15px;
+            transition: all 0.3s;
+            background: white;
+            height: 100%;
+        }
+        .product-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transform: translateY(-5px);
+        }
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+        .product-title {
+            font-size: 14px;
+            color: var(--croma-dark);
+            margin-bottom: 10px;
+            height: 40px;
+            overflow: hidden;
+        }
+        .product-price {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--croma-dark);
+            margin-bottom: 10px;
+        }
+        .btn-croma {
+            background-color: var(--croma-green);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-weight: 500;
+            width: 100%;
+        }
+        .btn-croma:hover {
+            background-color: #0e8a3d;
+            color: white;
+        }
+        .btn-outline-croma {
+            border: 2px solid var(--croma-green);
+            color: var(--croma-green);
+            background: white;
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        .btn-outline-croma:hover {
+            background-color: var(--croma-green);
+            color: white;
+        }
+        /* Banner */
+        .hero-banner {
+            background: linear-gradient(135deg, var(--croma-green) 0%, #0e8a3d 100%);
+            color: white;
+            padding: 60px 0;
+            margin-bottom: 30px;
+        }
+        .hero-banner h1 {
+            font-size: 42px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        /* Category Cards */
+        .category-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: block;
+            color: var(--croma-dark);
+        }
+        .category-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transform: translateY(-5px);
+            color: var(--croma-green);
+        }
+        .category-card i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: var(--croma-green);
+        }
+        /* Footer */
+        .footer {
+            background-color: var(--croma-dark);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 60px;
+        }
+        .footer h5 {
+            color: var(--croma-green);
+            margin-bottom: 20px;
+        }
+        .footer a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .footer a:hover {
+            color: var(--croma-green);
+        }
+        /* Form Styling */
+        .form-control, .form-select {
+            width: 100%;
+            border: 2px solid #e0e0e0;
+            border-radius: 4px;
+            padding: 10px 15px;
+        }
+        .form-control:focus {
+            border-color: var(--croma-green);
+            box-shadow: none;
+        }
+        input[type="text"], input[type="password"], input[type="email"], 
+        input[type="number"], textarea, select {
+            width: 100%;
+            padding: 10px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Header -->
+    <div class="top-header">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <a href="#"><i class="bi bi-geo-alt"></i> Store Locator</a>
+                    <a href="#"><i class="bi bi-headset"></i> Customer Support</a>
+                </div>
+                <div>
+                    <a href="#"><i class="bi bi-truck"></i> Track Order</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navbar -->
+    <nav class="main-navbar">
+        <div class="container">
+            <div class="d-flex align-items-center justify-content-between">
+                <a class="navbar-brand" href="{% url 'store:home' %}">Croma</a>
+                
+                <div class="search-bar">
+                    <input type="text" class="form-control" placeholder="Search for products, brands and more...">
+                </div>
+                
+                <div class="nav-icons">
+                    {% if user.is_authenticated %}
+                        <a href="#"><i class="bi bi-person"></i> {{ user.username }}</a>
+                        <a href="{% url 'accounts:logout' %}"><i class="bi bi-box-arrow-right"></i> Logout</a>
+                    {% else %}
+                        <a href="{% url 'accounts:login' %}"><i class="bi bi-person"></i> Login</a>
+                    {% endif %}
+                    <a href="{% url 'cart:cart_detail' %}">
+                        <i class="bi bi-cart3"></i> Cart
+                        {% if cart|length > 0 %}
+                            <span class="cart-badge">{{ cart|length }}</span>
+                        {% endif %}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Category Menu -->
+    <div class="category-menu">
+        <div class="container">
+            <a href="{% url 'store:product_list' %}">All Products</a>
+            <a href="{% url 'store:product_list_by_category' 'televisions' %}">Televisions</a>
+            <a href="{% url 'store:product_list_by_category' 'laptops' %}">Laptops</a>
+            <a href="{% url 'store:product_list_by_category' 'smartphones' %}">Smartphones</a>
+            <a href="{% url 'store:product_list_by_category' 'headphones' %}">Headphones</a>
+            <a href="{% url 'store:product_list_by_category' 'cameras' %}">Cameras</a>
+            <a href="{% url 'store:product_list_by_category' 'home-appliances' %}">Home Appliances</a>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <main>
+        {% if messages %}
+            <div class="container mt-3">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <h5>Connect With Us</h5>
+                    <a href="#"><i class="bi bi-facebook"></i> Facebook</a>
+                    <a href="#"><i class="bi bi-twitter"></i> Twitter</a>
+                    <a href="#"><i class="bi bi-instagram"></i> Instagram</a>
+                    <a href="#"><i class="bi bi-youtube"></i> YouTube</a>
+                </div>
+                <div class="col-md-3">
+                    <h5>Useful Links</h5>
+                    <a href="#">About Us</a>
+                    <a href="#">Contact Us</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Store Locator</a>
+                </div>
+                <div class="col-md-3">
+                    <h5>Customer Service</h5>
+                    <a href="#">Track Order</a>
+                    <a href="#">Return Policy</a>
+                    <a href="#">Warranty</a>
+                    <a href="#">FAQs</a>
+                </div>
+                <div class="col-md-3">
+                    <h5>Policies</h5>
+                    <a href="#">Terms & Conditions</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Shipping Policy</a>
+                    <a href="#">Cancellation Policy</a>
+                </div>
+            </div>
+            <hr style="border-color: #444; margin: 30px 0;">
+            <div class="text-center">
+                <p>&copy; 2026 Croma Clone. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

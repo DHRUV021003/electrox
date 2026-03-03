@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container my-4">
+    <h2 class="fw-bold mb-4">Shopping Cart</h2>
+
+    {% if cart %}
+    <div class="row">
+        <div class="col-md-8">
+            <div style="background: white; border: 1px solid #e0e0e0; border-radius: 8px; padding: 20px;">
+                {% for item in cart %}
+                <div class="row align-items-center mb-3 pb-3" style="border-bottom: 1px solid #e0e0e0;">
+                    <div class="col-md-2">
+                        {% if item.product.image %}
+                        <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" style="width: 100%; border-radius: 4px;">
+                        {% else %}
+                        <div style="width: 100%; height: 80px; background: #f5f5f5; border-radius: 4px; display: flex; align-items: center; justify-content: center;">
+                            <i class="bi bi-image" style="font-size: 24px; color: #ccc;"></i>
+                        </div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-4">
+                        <h6 class="mb-1">{{ item.product.name }}</h6>
+                        <small class="text-muted">{{ item.product.category.name }}</small>
+                    </div>
+                    <div class="col-md-2 text-center">
+                        <strong>₹{{ item.price|floatformat:0 }}</strong>
+                    </div>
+                    <div class="col-md-2 text-center">
+                        <span class="badge bg-secondary">Qty: {{ item.quantity }}</span>
+                    </div>
+                    <div class="col-md-2 text-end">
+                        <div class="mb-2">
+                            <strong class="text-success">₹{{ item.total_price|floatformat:0 }}</strong>
+                        </div>
+                        <form action="{% url 'cart:cart_remove' item.product.id %}" method="post" style="display: inline;">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                                <i class="bi bi-trash"></i> Remove
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div style="background: white; border: 1px solid #e0e0e0; border-radius: 8px; padding: 20px; position: sticky; top: 20px;">
+                <h5 class="fw-bold mb-3">Order Summary</h5>
+                
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Subtotal:</span>
+                    <strong>₹{{ cart.get_total_price|floatformat:0 }}</strong>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Delivery:</span>
+                    <strong class="text-success">FREE</strong>
+                </div>
+                <hr>
+                <div class="d-flex justify-content-between mb-3">
+                    <h6 class="fw-bold">Total:</h6>
+                    <h5 class="fw-bold text-success">₹{{ cart.get_total_price|floatformat:0 }}</h5>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button class="btn btn-croma btn-lg">
+                        <i class="bi bi-credit-card"></i> Proceed to Checkout
+                    </button>
+                    <a href="{% url 'store:product_list' %}" class="btn btn-outline-croma">
+                        <i class="bi bi-arrow-left"></i> Continue Shopping
+                    </a>
+                </div>
+
+                <div class="mt-4 pt-3" style="border-top: 1px solid #e0e0e0;">
+                    <small class="text-muted">
+                        <i class="bi bi-shield-check text-success"></i> Safe and Secure Payments<br>
+                        <i class="bi bi-truck text-success"></i> Free Delivery on orders above ₹500<br>
+                        <i class="bi bi-arrow-repeat text-success"></i> Easy Returns within 7 days
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+        <i class="bi bi-cart-x" style="font-size: 80px; color: #ccc;"></i>
+        <h3 class="mt-3">Your cart is empty</h3>
+        <p class="text-muted">Add some products to get started!</p>
+        <a href="{% url 'store:product_list' %}" class="btn btn-croma btn-lg mt-3">
+            <i class="bi bi-shop"></i> Start Shopping
+        </a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
